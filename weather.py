@@ -1,5 +1,6 @@
 import requests
 import json
+import time
 
 WEATHER_CODES = {
     0: "Clear Sky",
@@ -61,7 +62,7 @@ def get_weather(cityname):
         "longitude": lon,
         "current": "temperature_2m,wind_speed_10m,relative_humidity_2m,apparent_temperature,weather_code,is_day,precipitation_probability,wind_direction_10m",
         "hourly": "temperature_2m,weather_code",
-        "daily": "temperature_2m_max,temperature_2m_min,weather_code",
+        "daily": "temperature_2m_max,temperature_2m_min,weather_code,sunset",
         "timezone": "auto",
         "temperature_unit": "fahrenheit",
         "windspeed_unit": "mph",
@@ -81,9 +82,9 @@ def get_weather(cityname):
         is_day = current.get("is_day")
         precipitation_chance = current.get("precipitation_probability")
         # air_quality = current.get("us_aqi")    
-        temp = (temp * 9/5) + 32 
-        feels_like = (feels_like * 9/5) + 32
-        wind = (wind/1.609)
+        #    temp = (temp * 9/5) + 32 
+        #    feels_like = (feels_like * 9/5) + 32
+        #    wind = (wind/1.609)
         if wind_direction in range(0, 89):
             wind_direction = "North"
         elif wind_direction in range(90, 179):
@@ -104,5 +105,11 @@ def get_weather(cityname):
         return None
 # inputcity = input("Enter a city name: ")   
 print(get_weather("St. Louis"))
+
+if __name__ == "__main__":
+    while True:
+        get_weather("St. Louis")
+        print("Weather data updated at " + time.strftime("%I:%M %p"))
+        time.sleep(600)
 # weather_data = get_weather("St. Louis")
 # print(WEATHER_CODES[weather_data["daily"]["weather_code"][0]])

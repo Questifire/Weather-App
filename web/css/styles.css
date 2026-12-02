@@ -11,7 +11,7 @@ body::before {
   content: "";
   position: fixed;
   inset: -5px;
-  background-image: url('../../Heavy_Rain.png');
+  background-image: var(--weather-bg, url('../../Heavy_Rain.png'));
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -56,8 +56,17 @@ body::before {
   text-align: center;
   margin: 0;
   padding-bottom: 15px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  /* border-bottom: 1px solid rgba(255, 255, 255, 0.25); */
   }
+
+.Feels-Like {
+  text-align: center;
+  margin: -37px 0 0 0;
+  padding-bottom: 15px;
+  font-size: 15px;
+  opacity: 0.85;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
 
 .Date {
   display: flex;
